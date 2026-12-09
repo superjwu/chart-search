@@ -1,0 +1,8 @@
+create 'jiaxuanwu_shazam_lsh', {NAME => 'f', COMPRESSION => 'SNAPPY'}
+create 'jiaxuanwu_shazam_series1d', {NAME => 'f', COMPRESSION => 'SNAPPY'}
+create 'jiaxuanwu_shazam_day1m', {NAME => 'f', COMPRESSION => 'SNAPPY'}
+create 'jiaxuanwu_shazam_meta', 'f'
+create 'jiaxuanwu_shazam_patterns', 'f'
+create 'jiaxuanwu_shazam_live', 'f'
+create 'jiaxuanwu_shazam_scoreboard', 'f'
+list 'jiaxuanwu_shazam.*'

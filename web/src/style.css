@@ -1,0 +1,55 @@
+/* Dark terminal look. Blue = the query (and "up"), orange = the hovered analog, red = "down". */
+:root {
+  color-scheme: dark;
+  --bg: #0f1012; --panel: #191919; --line: #2e2f31; --dim: #9c9c9c;
+  --blue: #338ced; --orange: #e76624; --red: #eb6263;
+  font: 15px/1.45 ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: #efefef;
+}
+body { margin: 0; }
+main { max-width: 1200px; margin: 0 auto; padding: 20px 20px 60px; }
+h1 { margin: 0; font-size: 28px; }
+h1 span { color: var(--blue); }
+h3 { margin: 0 0 8px; font-size: 16px; }
+main > p, .panel p, footer, .tile small, .tile span { color: var(--dim); }
+footer { margin-top: 24px; font-size: 13px; }
+
+/* tabs, buttons, inputs */
+nav { display: flex; gap: 4px; margin: 16px 0; border-bottom: 1px solid var(--line); }
+nav button { border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; }
+nav button.on { border-bottom-color: var(--blue); }
+button, input { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; }
+button { background: #222324; padding: 5px 11px; cursor: pointer; }
+button.on, form button { background: var(--blue); border-color: var(--blue); }
+input, select { background: var(--bg); padding: 5px 9px; }
+select { font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+input::-webkit-calendar-picker-indicator { cursor: pointer; }
+.asof { display: flex; align-items: center; gap: 6px; color: var(--dim); }
+form button.ghost { background: none; border-color: var(--line); }
+
+/* panels, stat tiles */
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.panel { margin-bottom: 14px; }
+.row, form { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 14px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.tile b { display: block; font-size: 26px; margin: 4px 0; }
+
+/* the analog chart and its cards */
+.chart { width: 100%; height: auto; overflow: hidden; }
+.chart path { fill: none; stroke-width: 2; }
+.chart .analog { stroke: #8a8b8e; stroke-opacity: 0.45; }
+.chart .hl { stroke: var(--orange); }
+.chart .query { stroke: var(--blue); stroke-width: 3; }
+.chart .now { stroke: #6f7072; stroke-dasharray: 4 4; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+.card.on { border-color: var(--orange); }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+th { text-align: left; color: var(--dim); font-weight: 500; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.up { color: var(--blue); }
+.down { color: var(--red); }
